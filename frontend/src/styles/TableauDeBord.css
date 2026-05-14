@@ -1,0 +1,349 @@
+/* TableauDeBord.css - Style moderne, blanc/clean, agricole 2026 */
+
+:root {
+  --primary:    #4CAF50;        /* vert agriculture */
+  --primary-dark: #388E3C;
+  --accent:     #FF9800;        /* orange semis / alertes */
+  --text:       #2d3748;
+  --text-light: #718096;
+  --bg:         #f9fafb;        /* blanc-gris très clair */
+  --card:       #ffffff;
+  --border:     #e2e8f0;
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.09);
+  --radius:     12px;
+}
+
+/* Page principale */
+.page-tableau-bord {
+  background-color: var(--bg);
+  min-height: 100vh;
+  padding: 16px 16px 40px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+
+/* En-tête dashboard */
+.entete-dashboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.titre-principal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titre-principal h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.profil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nom-utilisateur {
+  font-weight: 500;
+  font-size: 3.1rem;
+  color: var(--text);
+}
+
+.bouton-deconnexion {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.bouton-deconnexion:hover {
+  background: rgba(229, 62, 62, 0.08);
+}
+
+/* Carte météo */
+.carte-meteo {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 50px;
+  overflow: hidden;
+  border: 5px solid var(--border);
+}
+
+.en-tete-carte {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 8px;
+  background: linear-gradient(to right, rgba(76,175,80,0.04), transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.en-tete-carte h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.contenu-meteo {
+  padding: 16px;
+  display: flex;
+  position: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.temperature {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1;
+}
+
+.temperature .description {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-left: 8px;
+}
+
+.details-meteo {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+/* Section cultures */
+.section-cultures {
+  margin-bottom: 32px;
+}
+
+.en-tete-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.en-tete-section h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.bouton-ajouter {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.bouton-ajouter:hover {
+  background: var(--primary-dark);
+}
+
+.liste-cultures {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .liste-cultures {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+.carte-culture {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: var(--text);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.carte-culture:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.icone-plante {
+  font-size: 3.8rem;
+  text-align: center;
+  padding: 20px 16px 8px;
+  background: rgba(76,175,80,0.03);
+}
+
+.infos-culture {
+  padding: 0 16px 12px;
+  flex-grow: 1;
+}
+
+.infos-culture h3 {
+  margin: 8px 0 4px;
+  font-size: 1.18rem;
+  font-weight: 600;
+}
+
+.infos-culture .type {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.statut {
+  padding: 0 16px 12px;
+}
+
+.badge-statut {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: white;
+  display: inline-block;
+}
+
+.progression {
+  padding: 0 16px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.barre-progress {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-remplie {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.4s ease;
+}
+
+.pourcentage {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary-dark);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* État vide */
+.aucune-culture {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  color: var(--text-light);
+}
+
+.aucune-culture i {
+  font-size: 3.8rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Raccourcis */
+.raccourcis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.raccourci {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.raccourci:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.raccourci i {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.raccourci span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Erreur */
+.alerte-erreur {
+  margin-top: 24px;
+  padding: 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  color: #991b1b;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Chargement */
+.chargement {
+  text-align: center;
+  padding: 120px 20px;
+  color: var(--primary);
+}
+
+.chargement i {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
